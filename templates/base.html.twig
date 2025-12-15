@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Cinema Booking{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('styles/sidebar.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/login.css') }}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+</head>
+{# Set body class dynamically based on login state #}
+<body class="{% if app.user %}app-body{% else %}login-body{% endif %}">
+
+    {# Sidebar: Only show when logged in #}
+    {% if app.user %}
+        <div class="sidebar">
+            <h2 class="brand-title">
+                <span class="brand-main">CINEMA</span>
+                <span class="brand-sub">BOOKING</span>
+            </h2>
+
+            <div class="nav-links">
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_dashboard') }}" class="nav-item {% if app.request.get('_route') starts with 'app_dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{{ path('app_movie_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_movie' %}active{% endif %}">Movies</a>
+            <a href="{{ path('app_booking_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_booking' %}active{% endif %}">Bookings</a>
+            <a href="{{ path('app_showtime_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_showtime' %}active{% endif %}">Showtimes</a>
+            <a href="{{ path('app_customer_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_customer' %}active{% endif %}">Customers</a>
+            <a href="{{ path('app_user_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_user' %}active{% endif %}">User Management</a>
+            <a href="{{ path('app_activity_log_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_activity_log' %}active{% endif %}">Activity Logs</a>
+            
+        {% elseif is_granted('ROLE_STAFF') %}
+            <a href="{{ path('app_movie_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_movie' %}active{% endif %}">Movies</a>
+            <a href="{{ path('app_showtime_index') }}" class="nav-item {% if app.request.get('_route') starts with 'app_showtime' %}active{% endif %}">Showtimes</a>
+        {% endif %}
+        <a href="{{ path('app_logout') }}" class="nav-item">Logout</a>
+    </div>
+        </div>
+    {% endif %}
+
+    {# Main content #}
+    <div class="main-content">
+        {% block body %}{% endblock %}
+    </div>
+
+</body>
+</html>

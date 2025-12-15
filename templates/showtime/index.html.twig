@@ -1,0 +1,273 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Showtime Scheduling{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #0b1220;
+        color: #ffffff;
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+    }
+
+    .showtime-container {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 40px;
+        background: linear-gradient(145deg, #121a2e, #0b1220);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        animation: fadeSlideIn 0.6s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .showtime-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        flex-wrap: wrap;
+        text-align: left;
+    }
+
+    .header-text {
+        max-width: 70%;
+    }
+
+    .showtime-header h1 {
+        color: #e53935;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .showtime-header h1::after {
+        content: "";
+        display: block;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #e53935, #ff6b6b);
+        margin: 8px 0 0;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(229, 57, 53, 0.7);
+    }
+
+    .showtime-header p {
+        color: #cfd8dc;
+        font-size: 15px;
+        margin-top: 8px;
+    }
+
+    .btn-add {
+        background: linear-gradient(90deg, #16a34a, #22c55e, #16a34a);
+        background-size: 200% 100%;
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.4s ease;
+    }
+
+    .btn-add:hover {
+        background-position: right center;
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.8);
+        transform: translateY(-2px);
+    }
+
+    /* ✅ FIXED GRID SECTION (3 CARDS PER ROW) */
+    .showtime-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+
+    @media (max-width: 1024px) {
+        .showtime-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 700px) {
+        .showtime-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .showtime-card {
+        background-color: #1e293b;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .showtime-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 4px;
+        background: linear-gradient(90deg, #e53935, #ff6b6b);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .showtime-card:hover::before {
+        opacity: 1;
+    }
+
+    .showtime-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .movie-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #ff6b6b;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .showtime-info {
+        font-size: 0.95rem;
+        color: #e0e0e0;
+        text-align: left;
+        line-height: 1.6;
+        border-left: 3px solid #e53935;
+        padding-left: 10px;
+        margin-bottom: 15px;
+    }
+
+    .showtime-info strong {
+        color: #f87171;
+    }
+
+    .btn-group {
+        display: flex;
+        justify-content: flex-start;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        font-size: 14px;
+    }
+
+    .btn-edit {
+        background: linear-gradient(90deg, #facc15, #fde047, #facc15);
+        background-size: 200% 100%;
+        color: #000;
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+    }
+
+    .btn-edit:hover {
+        background-position: right center;
+        box-shadow: 0 0 18px rgba(250, 204, 21, 0.9);
+        transform: translateY(-2px);
+    }
+
+    .btn-delete,
+    .btn-group form button {
+        background: linear-gradient(90deg, #e53935, #ff4b4b, #e53935);
+        background-size: 200% 100%;
+        color: #fff;
+        box-shadow: 0 0 12px rgba(229, 57, 53, 0.6);
+    }
+
+    .btn-delete:hover,
+    .btn-group form button:hover {
+        background-position: right center;
+        box-shadow: 0 0 20px rgba(229, 57, 53, 0.9);
+        transform: translateY(-2px);
+    }
+
+    .no-showtime {
+        text-align: center;
+        color: #aaa;
+        font-size: 15px;
+        margin-top: 20px;
+    }
+
+    .back-btn-container {
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        border: 1px solid #e53935;
+        color: #e53935;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background-color: #e53935;
+        color: #fff;
+        box-shadow: 0 0 12px rgba(229, 57, 53, 0.6);
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="showtime-container">
+    <div class="showtime-header">
+        <div class="header-text">
+            <h1>Showtime Scheduling</h1>
+        </div>
+
+        {# Only show Add button to Admin #}
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_showtime_new') }}" class="btn-add">+ Add New Showtime</a>
+        {% endif %}
+    </div>
+
+    <div class="showtime-grid">
+        {% for showtime in showtimes %}
+            <div class="showtime-card">
+                <div class="movie-title">🎞️ {{ showtime.movieTitle }}</div>
+                <div class="showtime-info">
+                    <strong>Date:</strong> {{ showtime.startTime|date('F j, Y') }}<br>
+                    <strong>Time:</strong> {{ showtime.startTime|date('h:i A') }} – {{ showtime.endTime|date('h:i A') }}<br>
+                    <strong>Cinema Hall:</strong> {{ showtime.theater }}<br>
+                    <strong>Available Seats:</strong> {{ showtime.availableSeats }}
+                </div>
+
+                {# Only show Edit/Delete buttons to Admin #}
+                {% if is_granted('ROLE_ADMIN') %}
+                    <div class="btn-group">
+                        <a href="{{ path('app_showtime_edit', {'id': showtime.id}) }}" class="btn btn-edit">Edit</a>
+                        {{ include('showtime/_delete_form.html.twig', { showtime: showtime }) }}
+                    </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <p class="no-showtime">No showtimes found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% if app.user %}
+<div class="sidebar">
+    <div class="nav-links">
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_dashboard') }}">Dashboard</a>
+            <a href="{{ path('app_movie_index') }}">Movies</a>
+            <a href="{{ path('app_booking_index') }}">Bookings</a>
+            <a href="{{ path('app_showtime_index') }}">Showtimes</a>
+            <a href="{{ path('app_customer_index') }}">Customers</a>
+            <a href="{{ path('app_user_index') }}">User Management</a>
+            <a href="{{ path('app_activity_log_index') }}">Activity Logs</a>
+        {% elseif is_granted('ROLE_STAFF') %}
+            <a href="{{ path('app_movie_index') }}">Movies</a>
+            <a href="{{ path('app_showtime_index') }}">Showtimes</a>
+            <a href="{{ path('app_activity_log_index') }}">Activity Logs</a>
+        {% endif %}
+        <a href="{{ path('app_logout') }}">Logout</a>
+    </div>
+</div>
+{% endif %}

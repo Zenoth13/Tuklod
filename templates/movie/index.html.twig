@@ -1,0 +1,264 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Movies{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #0b1220;
+        color: #fff;
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+    }
+
+    /* OUTER CONTAINER */
+    .main-container {
+        max-width: 1200px;
+        margin: 60px auto;
+        background: linear-gradient(145deg, #121a2e, #0b1220);
+        padding: 50px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        animation: fadeSlideIn 0.6s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HEADER */
+    .header-section {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        flex-wrap: wrap;
+    }
+
+    .header-text h1 {
+        color: #e53935;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .header-text h1::after {
+        content: "";
+        display: block;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #e53935, #ff6b6b);
+        margin-top: 5px;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(229, 57, 53, 0.7);
+    }
+
+    .header-text p {
+        color: #cbd5e1;
+        font-size: 15px;
+        margin: 0;
+    }
+
+    /* ADD BUTTON */
+    .btn-add {
+        background: linear-gradient(90deg, #16a34a, #22c55e, #16a34a);
+        background-size: 200% 100%;
+        border: none;
+        padding: 12px 25px;
+        color: #fff;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn-add:hover {
+        background-position: right center;
+        box-shadow: 0 0 25px rgba(34, 197, 94, 0.9);
+        transform: translateY(-3px);
+    }
+
+    /* INNER CONTAINER (TABLE BOX) */
+    .movie-table-container {
+        background: #0f1626;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+        margin-bottom: 40px;
+    }
+
+    .movie-table-container:hover {
+        box-shadow: 0 0 20px rgba(229, 57, 53, 0.2);
+        transform: translateY(-3px);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #fff;
+    }
+
+    th, td {
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        text-align: left;
+    }
+
+    th {
+        color: #e53935;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        color: #e0e0e0;
+        font-size: 14px;
+    }
+
+    tr:hover td {
+        background-color: rgba(229, 57, 53, 0.05);
+        transition: 0.3s;
+    }
+
+    /* ACTION BUTTONS */
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        border: none;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .btn.edit {
+        background-color: #facc15;
+        color: #000;
+        box-shadow: 0 0 10px rgba(250, 204, 21, 0.6);
+    }
+
+    .btn.delete {
+        background-color: #e53935;
+        color: #fff;
+        box-shadow: 0 0 10px rgba(229, 57, 53, 0.5);
+    }
+
+    .btn.edit:hover {
+        background-color: #fde047;
+        transform: translateY(-2px);
+    }
+
+    .btn.delete:hover {
+        background-color: #ff4b4b;
+        transform: translateY(-2px);
+    }
+
+    /* BACK BUTTON */
+    .back-btn-container {
+        text-align: center;
+    }
+
+    .back-btn {
+        display: inline-block;
+        border: 2px solid #e53935;
+        color: #e53935;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background-color: #e53935;
+        color: #fff;
+        box-shadow: 0 0 12px rgba(229, 57, 53, 0.6);
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .main-container {
+            padding: 30px;
+        }
+
+        .header-section {
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+</style>
+
+<div class="main-container">
+    <!-- HEADER SECTION -->
+    <div class="header-section">
+        <div class="header-text">
+            <h1>Movies</h1>
+        </div>
+
+        {# Only show Add button to Admin #}
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_movie_new') }}" class="btn-add">+ Add New Movie</a>
+        {% endif %}
+    </div>
+
+    <!-- MOVIE TABLE CONTAINER -->
+    <div class="movie-table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Genre</th>
+                    <th>Duration</th>
+                    <th>Release Date</th>
+                    <th>Description</th>
+                    {% if is_granted('ROLE_ADMIN') %}<th>Actions</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+            {% for movie in movies %}
+                <tr>
+                    <td>{{ movie.title }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td>{{ movie.duration }}</td>
+                    <td>{{ movie.releaseDate ? movie.releaseDate|date('Y-m-d') : '' }}</td>
+                    <td>{{ movie.description|default('No description available') }}</td>
+
+                    {% if is_granted('ROLE_ADMIN') %}
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{{ path('app_movie_edit', {'id': movie.id}) }}" class="btn edit">Edit</a>
+                            <form method="post" action="{{ path('app_movie_delete', {'id': movie.id}) }}" onsubmit="return confirm('Are you sure you want to delete this movie?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ movie.id) }}">
+                                <button class="btn delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                    {% endif %}
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="{% if is_granted('ROLE_ADMIN') %}6{% else %}5{% endif %}" style="text-align:center; color:#aaa;">No movies found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

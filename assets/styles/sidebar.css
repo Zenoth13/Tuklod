@@ -1,0 +1,115 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    min-height: 100vh;
+    background-color: #0b1220;
+    color: #fff;
+}
+
+.sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #111726 0%, #0b1220 100%);
+    padding: 2.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.brand-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+}
+
+.brand-main {
+    display: block;
+    background: linear-gradient(90deg, #ff1744, #ff5252, #ffcdd2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 8px rgba(255, 23, 68, 0.4);
+}
+
+.brand-sub {
+    display: block;
+    font-size: 1.3rem;
+    letter-spacing: 6px;
+    color: #b0b8d0;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+    transform: scale(0.98);
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+}
+
+.nav-item {
+    text-align: center;
+    padding: 12px 0;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #b0b8d0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(229, 57, 53, 0.2), rgba(229, 57, 53, 0));
+    transition: all 0.4s ease;
+    z-index: 0;
+}
+
+.nav-item:hover::before {
+    left: 0;
+}
+
+.nav-item:hover {
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.nav-item.active {
+    background: linear-gradient(90deg, #e53935, #ff4b4b);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(229, 57, 53, 0.6);
+}
+
+.nav-item.active:hover {
+    background: linear-gradient(90deg, #ff4b4b, #e53935);
+}
+
+.sidebar::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e53935, transparent);
+    box-shadow: 0 0 12px #e53935;
+    border-radius: 50%;
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+    background-color: #10192d;
+}

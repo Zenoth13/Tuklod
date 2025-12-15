@@ -1,0 +1,284 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Manage Customers{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #0b1220;
+        color: #ffffff;
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+    }
+
+    /* PAGE CONTAINER */
+    .customer-container {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 40px;
+        background: linear-gradient(145deg, #121a2e, #0b1220);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        animation: fadeSlideIn 0.6s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* HEADER */
+    .customer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        flex-wrap: wrap;
+        text-align: left;
+    }
+
+    .header-text {
+        max-width: 70%;
+    }
+
+    .customer-header h1 {
+        color: #e53935;
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        position: relative;
+        display: inline-block;
+    }
+
+    .customer-header h1::after {
+        content: "";
+        display: block;
+        width: 60%;
+        height: 3px;
+        background: linear-gradient(90deg, #e53935, #ff6b6b);
+        margin: 8px 0 0;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(229, 57, 53, 0.7);
+    }
+
+    .customer-header p {
+        color: #cfd8dc;
+        font-size: 15px;
+        margin-top: 8px;
+    }
+
+    /* ADD BUTTON (TOP RIGHT) */
+    .btn.add {
+        background: linear-gradient(90deg, #16a34a, #22c55e, #16a34a);
+        background-size: 200% 100%;
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.5);
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.4s ease;
+    }
+
+    .btn.add:hover {
+        background-position: right center;
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.8);
+        transform: translateY(-2px);
+    }
+
+    /* TABLE */
+    .customer-table {
+        background-color: #141b2d;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.05);
+        overflow-x: auto;
+        transition: all 0.3s ease;
+    }
+
+    .customer-table:hover {
+        box-shadow: 0 0 20px rgba(229, 57, 53, 0.2);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: left;
+    }
+
+    th {
+        color: #e53935;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+
+    td {
+        color: #e0e0e0;
+        font-size: 14px;
+    }
+
+    tr:hover td {
+        background-color: rgba(229, 57, 53, 0.05);
+        transition: 0.3s;
+    }
+
+    /* ACTION BUTTONS */
+    .action-buttons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .btn,
+    .action-buttons form button {
+        padding: 8px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.4s ease;
+    }
+
+    /* EDIT BUTTON */
+    .btn.edit {
+        background: linear-gradient(90deg, #facc15, #fde047, #facc15);
+        background-size: 200% 100%;
+        color: #000;
+        box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+    }
+
+    .btn.edit:hover {
+        background-position: right center;
+        box-shadow: 0 0 20px rgba(250, 204, 21, 0.8);
+        transform: translateY(-2px);
+    }
+
+    /* DELETE BUTTON */
+    .btn.delete,
+    .action-buttons form button {
+        background: linear-gradient(90deg, #e53935, #ff4b4b, #e53935);
+        background-size: 200% 100%;
+        box-shadow: 0 0 12px rgba(229, 57, 53, 0.5);
+    }
+
+    .btn.delete:hover,
+    .action-buttons form button:hover {
+        background-position: right center;
+        box-shadow: 0 0 20px rgba(229, 57, 53, 0.8);
+        transform: translateY(-2px);
+    }
+
+    /* BACK BUTTON */
+    .back-btn-container {
+        text-align: center;
+        margin-top: 40px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        border: 1px solid #e53935;
+        color: #e53935;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background-color: #e53935;
+        color: #fff;
+        box-shadow: 0 0 12px rgba(229, 57, 53, 0.6);
+        transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+        .customer-container {
+            padding: 20px;
+        }
+
+        .customer-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .header-text {
+            max-width: 100%;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .action-buttons {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+</style>
+
+<div class="customer-container">
+    <div class="customer-header">
+        <div class="header-text">
+            <h1>Manage Customers</h1>
+            <p>Keep track of your cinema’s registered customers — add, edit, or remove members easily.</p>
+        </div>
+        <a href="{{ path('app_customer_new') }}" class="btn add">+ Add New Customer</a>
+    </div>
+
+    <div class="customer-table">
+        <table>
+            <thead>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Membership</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.firstName }}</td>
+                    <td>{{ customer.lastName }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phoneNumber }}</td>
+                    <td>{{ customer.address }}</td>
+                    <td>{{ customer.membershipType }}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="{{ path('app_customer_edit', {'id': customer.id}) }}" class="btn edit">Edit</a>
+                            <form method="post" action="{{ path('app_customer_delete', {'id': customer.id}) }}" onsubmit="return confirm('Are you sure you want to delete this customer?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ customer.id) }}">
+                                <button class="btn delete">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" style="text-align:center; color:#aaa;">No customers found</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Showtime{% endblock %}
+
+{% block body %}
+    <h1>Showtime</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ showtime.id }}</td>
+            </tr>
+            <tr>
+                <th>MovieTitle</th>
+                <td>{{ showtime.movieTitle }}</td>
+            </tr>
+            <tr>
+                <th>StartTime</th>
+                <td>{{ showtime.startTime ? showtime.startTime|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>EndTime</th>
+                <td>{{ showtime.endTime ? showtime.endTime|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Theater</th>
+                <td>{{ showtime.theater }}</td>
+            </tr>
+            <tr>
+                <th>AvailableSeats</th>
+                <td>{{ showtime.availableSeats }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_showtime_index') }}">back to list</a>
+
+    <a href="{{ path('app_showtime_edit', {'id': showtime.id}) }}">edit</a>
+
+    {{ include('showtime/_delete_form.html.twig') }}
+{% endblock %}

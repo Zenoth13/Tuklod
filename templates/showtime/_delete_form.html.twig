@@ -1,0 +1,5 @@
+{# templates/showtime/_delete_form.html.twig #}
+<form method="post" action="{{ path('app_showtime_delete', {'id': showtime.id}) }}" onsubmit="return confirm('Are you sure you want to delete this showtime?');" style="display:inline;">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ showtime.id) }}">
+    <button type="submit" class="btn btn-delete">Delete</button>
+</form>

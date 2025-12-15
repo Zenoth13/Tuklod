@@ -1,0 +1,18 @@
+# config/services.yaml
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+
+    # Explicitly inject the security service into ActivityLogger
+    App\Service\ActivityLogger:
+        arguments:
+            $security: '@security.helper'
+
+    App\EventListener\LogoutListener:
+        tags:
+            - { name: kernel.event_listener, event: Symfony\Component\Security\Http\Event\LogoutEvent, method: onLogoutEvent }
